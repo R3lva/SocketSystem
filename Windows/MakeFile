@@ -1,0 +1,14 @@
+CC = cl
+CFLAGS = /W4 /nologo
+LIBS = Ws2_32.lib User32.lib
+
+TARGET = main.exe
+SRC = main.c srcs\psocket.c srcs\execute.c srcs\pcinfo.c plugins\ransomware.c plugins\msg.c
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) $(SRC) /Fe:$(TARGET) $(LIBS)
+
+clean:
+	del /Q main.obj psocket.obj $(TARGET) 2>NUL
